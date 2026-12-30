@@ -266,3 +266,85 @@
 
   window.ATELIER_KEYS_LESSONS = { sections: sections, songs: songs, rhVoicing: rhVoicing, parseChord: parseChord };
 })();
+
+/* v2.2: Section 1 repertoire. Page references are workbook physical pages. */
+(()=>{
+'use strict';
+const A=window.ATELIER_KEYS_LESSONS;
+const section=A.sections.find(s=>s.id==='s1');
+const lesson=id=>section.lessons.find(l=>l.id==='s1-'+id);
+const refs={
+'05':[[26,'Blue Moon'],[26,'All I Have to Do Is Dream','The Everly Brothers'],[26,'Earth Angel','The Penguins'],[26,'A Teenager in Love','Dion and the Belmonts'],[26,'Beyond the Sea','Bobby Darin']],
+'08':[[63,'Auld Lang Syne'],[65,'Carrickfergus'],[66,'Blue Moon'],[66,'Let It Be','The Beatles'],[67,'Lean on Me','Bill Withers'],[68,'Say Something','A Great Big World'],[68,'When We Were Young','Adele']],
+'10':[[81,'Auld Lang Syne'],[81,'Carrickfergus'],[82,'Plaisir d’Amour'],[82,'Sometimes I Feel Like a Motherless Child'],[83,'No Woman, No Cry','Bob Marley'],[83,'Let It Be','The Beatles'],[83,'Jolene','Dolly Parton']],
+'11':[[106,'Happy Birthday to You'],[107,'When the Saints Go Marching In'],[107,'Yankee Doodle'],[108,'Whiskey in the Jar'],[108,'Froggie Went A-Courtin’']],
+'12':[[156,'The Wild Rover'],[158,'Blow the Man Down'],[158,'Lavender’s Blue'],[159,'We Wish You a Merry Christmas'],[160,'Molly Malone'],[161,'Daisy Bell (Bicycle Built for Two)'],[162,'My Bonnie Lies over the Ocean']],
+'13':[[173,'O Holy Night'],[173,'Fallin’','Alicia Keys'],[174,'Swing Low, Sweet Chariot'],[175,'Plaisir d’Amour'],[175,'Silent Night'],[341,'House of the Rising Sun','traditional folk']],
+'14':[[185,'Aura Lee'],[185,'Love Me Tender','Elvis Presley'],[186,'Happy Birthday to You']],
+'15':[[208,'Swing Low, Sweet Chariot'],[208,'Auld Lang Syne'],[209,'Something','The Beatles'],[209,'Streets of London','Ralph McTell'],[210,'Hey There Delilah','Plain White T’s'],[211,'Jealous Guy','John Lennon']],
+'16':[[236,'Jambalaya (On the Bayou)','Hank Williams','Oom Pah'],[236,'You Are My Sunshine','Johnny Cash','Oom Pah'],[239,'King of the Road','Roger Miller','12/8 Shuffle'],[239,'Crazy','Patsy Cline','12/8 Shuffle']],
+'17':[[248,'Let’s Twist Again','Chubby Checker'],[250,'Stand by Me','Ben E. King'],[250,'Under the Boardwalk','The Drifters'],[250,'Barbara Ann','The Beach Boys'],[250,'Only the Lonely','Roy Orbison']],
+'18':[[270,'Swing Low, Sweet Chariot'],[270,'Amazing Grace'],[270,'Auld Lang Syne'],[271,'Danny Boy'],[271,'Carrickfergus'],[272,'Abide with Me'],[273,'Aura Lee'],[274,'The Parting Glass']],
+'19':[[289,'Plaisir d’Amour'],[289,'Silent Night'],[290,'Amazing Grace'],[291,'Jock Stewart'],[292,'Piano Man','Billy Joel'],[292,'Morning Has Broken','Cat Stevens']],
+'20':[[304,'Trouble So Hard','Vera Hall'],[307,'Will You Love Me Tomorrow','Amy Winehouse'],[307,'Shape of You','Ed Sheeran']],
+'21':[[320,'Whiskey in the Jar'],[321,'My Bonnie Lies over the Ocean'],[322,'Oh! Susanna'],[323,'Happy Birthday to You'],[325,'Only the Lonely','Roy Orbison'],[325,'Barbara Ann','The Beach Boys']],
+'22':[[332,'Swing Low, Sweet Chariot','UB40'],[333,'I Shot the Sheriff','Bob Marley'],[333,'Three Little Birds','Bob Marley'],[333,'One Love','Bob Marley'],[333,'No Woman, No Cry','Bob Marley'],[334,'Could You Be Loved','Bob Marley'],[335,'Red Red Wine','UB40']]};
+const drills=[
+['08','auld-straight','Auld Lang Syne','straight',80,'4/4','C G C F C G F C',63],
+['10','auld-bounce','Auld Lang Syne','bounce',76,'4/4','C G C F C G F C',81],
+['11','saints-oom','When the Saints Go Marching In','oom',94,'4/4','C C C G7 C F C G7 C',107],
+['11','yankee-oom','Yankee Doodle','oom',96,'4/4','C G7 C G7 C F C G7 C',107],
+['12','wild-waltz','The Wild Rover','waltz',106,'3/4','G G G C G C D G',156],
+['12','bonnie-waltz','My Bonnie Lies over the Ocean','waltz',102,'3/4','G C G G A A D D G C G G C D G G',162],
+['12','malone-waltz','Molly Malone','waltz',96,'3/4','C Am Dm G C Am Dm G C Am Dm G C Am G C',160],
+['12','lavender-waltz','Lavender’s Blue','waltz',96,'3/4','D G D A D G A D',158],
+['13','rising-split','House of the Rising Sun','split68',84,'6/8','Am C D F Am C E E Am C D F Am E Am Am',341],
+['13','silent-split','Silent Night','split68',70,'6/8','C C C C G G C C F F C C F F C C G G C C',175],
+['14','aura-seventh','Aura Lee','bounce',72,'4/4','C D7 G7 C C D7 G7 C E7 Am C7 F C A7 D7 G7 C',185],
+['15','auld-split','Auld Lang Syne','split44',76,'4/4','C G C F C G F C',208],
+['18','grace-static','Amazing Grace','static',78,'3/4','C C F C C C G G C C F C C G C C',270],
+['19','grace-bounce','Amazing Grace','bounce34',82,'3/4','C C F C C C G G C C F C C G C C',290],
+['19','silent-bounce','Silent Night','bounce34',74,'3/4','C C C C G G C C F F C C F F C C G G C C',289],
+['21','susanna-twist','Oh! Susanna','twist',88,'4/4','C C C G7 C C G7 C F F C G7 C C G7 C',322],
+['21','bonnie-twist','My Bonnie Lies over the Ocean','twist',84,'4/4','G C G A D D G C G C D G',321],
+['22','swing-reggae','Swing Low, Sweet Chariot','reggae',78,'4/4','C F C C C F G7 C C F C C C F G7 C',332]];
+const labels={straight:'Straight Beat',bounce:'Half Beat Bounce',oom:'Oom Pah',waltz:'Oom Pah Pah',split68:'6/8 Split',split44:'Split Chord',static:'Static Broken Chord',bounce34:'Three Beat Bounce',twist:'Twist #2',reggae:'Reggae Off-beat'};
+const songs=drills.map(([unit,slug,title,pattern,bpm,timeSig,chart,page])=>{
+ const [num,den]=timeSig.split('/').map(Number), bar=num*4/den, notes=[], chords=chart.split(' ');
+ chords.forEach((ch,b)=>{
+  const rh=A.rhVoicing(ch), lo=rh[0]-12;
+  const put=(hand,pitch,at,dur)=>[].concat(pitch).forEach(midi=>notes.push({hand,midi,time:b*bar+at,dur:Math.min(dur,bar-at),level:'easy'}));
+  const l=(at,p=lo,d=.9)=>put('L',p,at,d), r=(at,p=rh,d=.8)=>put('R',p,at,d);
+  if(pattern==='straight'){l(0,lo,2);l(2,lo,2);[0,1,2,3].forEach(i=>r(i));}
+  if(pattern==='bounce'){[0,1,2,3].forEach(i=>r(i));[0,1.5,2,3.5].forEach(i=>l(i,lo,.45));}
+  if(pattern==='oom'){[0,1,2,3].forEach(i=>r(i));l(0,lo,1.8);l(2,lo+7,1.8);}
+  if(pattern==='waltz'){l(0,b>0&&chords[b-1]===ch&&b%2?lo-5:lo);r(1);r(2);}
+  if(pattern==='split68'){l(0,lo,.45);l(.5,lo+7,.45);r(1,rh[0],.45);r(1.5,rh.slice(1),.45);r(2,rh[0],.45);l(2.5,lo+7,.45);}
+  if(pattern==='split44'){l(0,lo,3.9);r(0);r(1,rh[0]);r(2,rh.slice(1));r(3,rh[0]);}
+  if(pattern==='static'){l(0,lo,2.9);r(0);r(1,rh[0],.45);r(1.5,rh[1],.45);r(2,rh[2]);}
+  if(pattern==='bounce34'){[0,1,2].forEach(i=>r(i));[0,1.5,2.5].forEach(i=>l(i,lo,.45));}
+  if(pattern==='twist'){l(0,lo,1.4);l(1.5,lo+rh[1]-rh[0],1.4);l(3,lo+rh[2]-rh[0]);[.5,2.5,3.5].forEach(i=>r(i,rh,.4));}
+  if(pattern==='reggae'){[0,1.25,2,3.25].forEach(i=>l(i,lo,.2));[.5,1.5,2.5,3.5].forEach(i=>r(i,rh,.24));}
+ });
+ notes.sort((a,b)=>a.time-b.time||a.midi-b.midi);
+ const id='s1-app-'+slug, progression=chords.join(' | ');
+ lesson(unit).ex.push({t:'song',song:id,note:{vi:`Bản đệm tập hát, không có giai điệu. Một hợp âm mỗi ô: ${progression}. Tham chiếu tr. 1-${page}.`,en:`Sing-along backing, no melody. One chord per bar: ${progression}. Reference p. 1-${page}.`}});
+ return {id,title:title+' / '+labels[pattern],artist:'Atelier Keys',youtubeUrl:'',bpm,timeSig,notes,lesson:true};
+});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const [id,rows] of Object.entries(refs))for(const lang of ['vi','en']){
+ const vi=lang==='vi';
+ const lines=rows.map(([page,title,artist,sub])=>{
+  const url='https://www.youtube.com/results?search_query='+encodeURIComponent(title+' '+(artist||'')+' piano');
+  const playable=drills.some(d=>d[0]===id&&d[2]===title);
+  return `<li><b>${esc(title)}</b>${artist?' · '+esc(artist):''}${sub?' · '+esc(sub):''} <small>(1-${page})</small> · ${playable?(vi?'Có bản đệm bên dưới':'Backing exercise below'):(vi?'Nghe tham chiếu':'Listening reference')} · <a style="color:var(--gold)" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${vi?'Tìm bản nghe':'Find a recording'}</a></li>`;
+ }).join('');
+ lesson(id).body[lang].push(`<details class="tipbox"><summary>${vi?'Áp dụng vào bài hát':'Apply it to songs'} (${rows.length})</summary><p>${vi?'Nghe một đoạn ngắn, đếm phách, rồi tập phần đệm ở 60–70% tốc độ. Mẫu trong tài liệu có thể là biến thể, không phải nhịp nguyên bản của bản thu.':'Listen to a short phrase, count the pulse, then practise the backing at 60–70% speed. The workbook uses adaptations, not necessarily the groove of the original recording.'}</p><ul>${lines}</ul></details>`);
+}
+lesson('04').body.vi[0]='<p>Bài này dùng <b>hợp âm ba nốt</b>. Trong thế gốc, nốt đặt tên cho hợp âm ở dưới cùng. C, Am, F và G trong bài đều dùng phím trắng.</p>';
+lesson('04').body.en[0]='<p>This lesson uses <b>three-note chords</b>. In root position, the note that names the chord is at the bottom. C, Am, F and G here use only white keys.</p>';
+lesson('06').body.vi[1]='<ul><li>Khóa Sol đánh dấu dòng G4, khóa Fa đánh dấu dòng F3. Cả hai khóa đều có thể ghi nốt trên hoặc dưới C4 bằng dòng kẻ phụ.</li><li>Đọc từ trái sang phải; các nốt thẳng hàng dọc thường bắt đầu cùng lúc.</li><li>Trong 4/4: nốt tròn = 4 phách, trắng = 2, đen = 1, móc đơn = ½.</li></ul>';
+lesson('06').body.en[1]='<ul><li>The treble clef marks G4; the bass clef marks F3. Either clef can use ledger lines for notes above or below middle C.</li><li>Read left to right; vertically aligned notes generally start together.</li><li>In 4/4: whole = 4 beats, half = 2, quarter = 1, eighth = ½.</li></ul>';
+A.songs.push(...songs);
+A.section1Repertoire={refs,songs};
+})();

@@ -81,3 +81,12 @@ Mở `lessons.js`, thêm bài theo mẫu `add(id, n, tiêu đề VI, tiêu đề
 
 ## Source notes / Tham chiếu
 Section 1 workbook, Robin Hall (2021), pp. 1-237–238 (Country Shuffle), 1-301 (Bossa Nova Bounce), 1-316 (Twist #2). These exercises use original practice progressions; the PDF is not included. / Bài tập dùng vòng hợp âm tự soạn; không đính kèm PDF.
+
+## v2.2 · Bản đầy đủ / Complete release
+
+**VI:** Giải nén ZIP và chép **nội dung bên trong** vào đúng thư mục GitHub Pages đang dùng (`/ (root)` hoặc `/docs`). Giữ nguyên thư mục `icons/` và file `.nojekyll`. Không cần Python, npm hay script cập nhật. Giữ nguyên địa chỉ web của v2.1 để tiếp tục dùng bài riêng và tiến độ đã lưu trên cùng trình duyệt. Nếu vẫn thấy v2.1, mở trang khi có mạng, chờ vài giây rồi tải lại.
+
+**EN:** Extract the ZIP and copy **its contents** into your existing GitHub Pages publishing directory (`/ (root)` or `/docs`). Keep `icons/` and `.nojekyll`. No Python, npm, or upgrade script is required. Keep your v2.1 site address to retain your own songs and progress in the same browser. If v2.1 is still displayed, open the site online, wait a few seconds, then reload.
+
+- **VI:** Section 1 có 23 bài học. Phần mới bổ sung 18 bài đệm từ 13 ca khúc và 63 tựa nghe tham chiếu; mở **Bài học → 1.13 → House of the Rising Sun → Tập ngay** để thử nhịp 6/8. Các bản đệm không chứa giai điệu, lời hoặc bản thu gốc. Các liên kết tìm bản nghe cần Internet; bài tập nốt rơi dùng được offline sau khi app đã được lưu vào bộ nhớ đệm.
+- **EN:** Section 1 contains 23 lessons. This release adds 18 backing exercises for 13 songs and 63 listening titles. Open **Lessons → 1.13 → House of the Rising Sun → Practice now** to try the 6/8 pattern. Backings contain no melody, lyrics, or original recordings. Listening links require internet; falling-note exercises work offline once the app is cached.

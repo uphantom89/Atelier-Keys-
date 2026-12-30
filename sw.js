@@ -1,5 +1,5 @@
 const PREFIX = 'atelier-keys-';
-const CACHE = PREFIX + 'v2.1.0-' + self.registration.scope;
+const CACHE = PREFIX + 'v2.2.0-' + self.registration.scope;
 const urlFor = p => new URL(p, self.registration.scope).href;
 const shell = ['index.html','songs.js','lessons.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'].map(urlFor);
 const index = urlFor('index.html');
